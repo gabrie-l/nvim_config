@@ -2,9 +2,8 @@ return {
   'nvimdev/dashboard-nvim',
   event = 'VimEnter',
   config = function()
-    local builtin = require('telescope.builtin')
     local fc_opts = {
-        cwd = vim.env.XDG_CONFIG_HOME,
+        cwd = vim.env.XDG_CONFIG_HOME or vim.fn.expand("~/.config"),
         results_title = "Config",
     }
       require("dashboard").setup({
@@ -20,13 +19,13 @@ return {
                       icon_hl = '@variable',
                       desc = 'Files',
                       group = 'Label',
-                      action = function() builtin.find_files() end,
+                      action = function() require('telescope.builtin').find_files() end,
                       key = 'f',
                   },
                   {
                       desc = ' dotfiles',
                       group = 'Number',
-                      action = function() builtin.find_files(fc_opts) end,
+                      action = function() require('telescope.builtin').find_files(fc_opts) end,
                       key = 'd',
                   },
               },

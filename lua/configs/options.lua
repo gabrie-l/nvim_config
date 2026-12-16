@@ -6,8 +6,6 @@ opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus"
 opt.guicursor = ""
 
 opt.wildmode = { "longest", "list" }
-opt.nu = true
-opt.relativenumber = true
 opt.termguicolors = true
 
 opt.tabstop = 4

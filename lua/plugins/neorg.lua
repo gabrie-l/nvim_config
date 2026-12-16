@@ -1,10 +1,9 @@
 return {
     "nvim-neorg/neorg",
     lazy = false,
-    build = ":Neorg sync-parsers",
     version = "*",
     config = function()
-        require("neorg").setup {
+        require("neorg").setup({
             load = {
                 ["core.defaults"] = {},
                 ["core.concealer"] = {},
@@ -17,9 +16,15 @@ return {
                     },
                 },
             },
-        }
+        })
 
-        vim.wo.foldlevel = 99
-        vim.wo.conceallevel = 2
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("NeorgBufferOpts", { clear = true }),
+            pattern = "norg",
+            callback = function()
+                vim.opt_local.foldlevel = 99
+                vim.opt_local.conceallevel = 2
+            end,
+        })
     end,
 }

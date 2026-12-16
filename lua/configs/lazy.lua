@@ -32,18 +32,23 @@ require("lazy").setup({
                 "tohtml",
                 "tutor",
                 "zipPlugin",
-                "nvim-treesitter-textobjects",
             },
         },
     },
     checker = { enabled = true },
 })
-vim.cmd.colorscheme "catppuccin"
-vim.api.nvim_set_hl(0, "LineNr", {
-    fg = "#ffffff", -- choose brighter color
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+    group = vim.api.nvim_create_augroup("LineNrHighlights", { clear = true }),
+    callback = function()
+        vim.api.nvim_set_hl(0, "LineNr", {
+            fg = "#ffffff", -- choose brighter color
+        })
+        vim.api.nvim_set_hl(0, "CursorLineNr", {
+            fg = "#ffffff",
+            bold = true,
+        })
+    end,
 })
 
-vim.api.nvim_set_hl(0, "CursorLineNr", {
-    fg = "#ffffff",
-    bold = true,
-})
+vim.cmd.colorscheme("catppuccin")

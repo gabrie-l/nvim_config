@@ -1,42 +1,36 @@
 local autocmd = vim.api.nvim_create_autocmd
--- autocmd("BufEnter", {
---     pattern = { "*.md", "*.norg", "*.txt", "*.conf", "*tex" },
---     group = group,
---     callback = function()
---         vim.opt_local.wrap = true
---         vim.opt_local.textwidth = 80
---         vim.opt_local.formatoptions:append("t")
---     end,
--- })
+local general = vim.api.nvim_create_augroup("General", { clear = true })
+
 autocmd("TextYankPost", {
-    callback = function()
-        vim.highlight.on_yank({ timeout = 200 })
-    end,
+	group = general,
+	callback = function()
+		vim.hl.on_yank({ timeout = 200 })
+	end,
 })
+
 autocmd({ "FocusLost", "BufLeave", "BufWinLeave", "InsertLeave" }, {
-    callback = function()
-        if vim.bo.filetype ~= "" and vim.bo.buftype == "" then
-            vim.cmd("silent! w")
-        end
-    end,
-    group = general,
-    desc = "Auto Save",
+	group = general,
+	callback = function(args)
+		local bo = vim.bo[args.buf]
+		if
+			bo.modified
+			and bo.modifiable
+			and not bo.readonly
+			and bo.filetype ~= ""
+			and bo.buftype == ""
+			and vim.api.nvim_buf_get_name(args.buf) ~= ""
+		then
+			vim.api.nvim_buf_call(args.buf, function()
+				vim.cmd("silent! update")
+			end)
+		end
+	end,
+	desc = "Auto Save",
 })
-autocmd("BufWritePre", {
-    pattern = "*",
-    callback = function(args)
-        require("conform").format({ bufnr = args.buf })
-    end,
+
+autocmd("BufWritePost", {
+	group = general,
+	callback = function()
+		require("lint").try_lint()
+	end,
 })
-autocmd({ "BufWritePost" }, {
-    callback = function()
-        require("lint").try_lint()
-    end,
-})
-autocmd("BufEnter", {
-    pattern = { "*.md", "*.norg", "*.txt", "*.tex" },
-    callback = function()
-        vim.cmd("Pencil")
-    end,
-})
-vim.cmd('autocmd VimEnter *.md,*.txt,*.tex :ZenMode')

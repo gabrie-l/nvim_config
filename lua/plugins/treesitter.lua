@@ -1,69 +1,65 @@
 return {
-    {
-        "nvim-treesitter/nvim-treesitter",
-        branch = "master",
-        build = ":TSUpdate",
-        event = { "BufReadPre", "BufNewFile" },
-        dependencies = {
-            "nvim-treesitter/nvim-treesitter-textobjects",
-        },
-        opts = {
-            auto_install = true,
-            highlight = {
-                enable = true,
-                additional_vim_regex_highlighting = false,
-            },
-            incremental_selection = {
-                enable = true,
-                keymaps = {
-                    init_selection = "<C-space>",
-                    node_incremental = "<C-space>",
-                    scope_incremental = false,
-                    node_decremental = "<bs>",
-                },
-            },
-        },
-        config = function(_, opts)
-            require('nvim-treesitter.configs').setup(opts)
-        end,
-    },
-    {
-        "nvim-treesitter/nvim-treesitter-textobjects",
-        branch = "master",
-        lazy = true,
-        config = function()
-            require('nvim-treesitter.configs').setup {
-                highlight = { enable = true },
-                indent = { enable = true },
-                incremental_selection = {
-                    enable = true,
-                    keymaps = {
-                        init_selection = '<c-space>',
-                        node_incremental = '<c-space>',
-                        scope_incremental = '<c-s>',
-                        node_decremental = '<M-space>',
-                    },
-                },
-                textobjects = {
-                    select = {
-                        enable = true,
-                        lookahead = true,
-                        keymaps = {
-                            ['aa'] = '@parameter.outer',
-                            ['ia'] = '@parameter.inner',
-                            ['af'] = '@function.outer',
-                            ['if'] = '@function.inner',
-                            ['ac'] = '@class.outer',
-                            ['ic'] = '@class.inner',
-                        },
-                    },
-                    swap = {
-                        enable = true,
-                        swap_next = { ['<leader>a'] = '@parameter.inner' },
-                        swap_previous = { ['<leader>A'] = '@parameter.inner' },
-                    },
-                },
-            }
-        end,
-    }
+	{
+		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
+		lazy = false,
+		build = ":TSUpdate",
+
+		dependencies = {
+			{ "nvim-treesitter/nvim-treesitter-textobjects", branch = "main" },
+		},
+
+		config = function()
+			require("nvim-treesitter").setup()
+
+			require("nvim-treesitter").install({
+				"bash",
+				"c",
+				"cpp",
+				"json",
+				"latex",
+				"lua",
+				"markdown",
+				"markdown_inline",
+				"ninja",
+				"python",
+				"query",
+				"rst",
+				"rust",
+				"toml",
+				"vim",
+				"vimdoc",
+				"yaml",
+			})
+
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true }),
+				pattern = {
+					"bash",
+					"c",
+					"cpp",
+					"help",
+					"json",
+					"lua",
+					"markdown",
+					"ninja",
+					"norg",
+					"plaintex",
+					"python",
+					"query",
+					"rst",
+					"rust",
+					"sh",
+					"tex",
+					"toml",
+					"vim",
+					"yaml",
+					"zsh",
+				},
+				callback = function(args)
+					pcall(vim.treesitter.start, args.buf)
+				end,
+			})
+		end,
+	},
 }

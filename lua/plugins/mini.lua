@@ -1,6 +1,6 @@
 return {
     {
-        "echasnovski/mini.surround",
+        "nvim-mini/mini.surround",
         version = false,
         opts = {
             mappings = {
@@ -15,9 +15,13 @@ return {
         },
     },
     {
-        "echasnovski/mini.ai",
+        "nvim-mini/mini.ai",
         version = false,
-
+        init = function()
+            -- There's no zsh treesitter parser installed, so let zsh buffers
+            -- (like .zshrc) use the bash parser. Needs `:TSInstall bash`.
+            vim.treesitter.language.register("bash", "zsh")
+        end,
         opts = function()
             local ai = require("mini.ai").gen_spec.treesitter
             local fcall = require("mini.ai").gen_spec.function_call
@@ -29,10 +33,10 @@ return {
                         i = { "@block.inner", "@conditional.inner", "@loop.inner" },
                     }),
                     f = ai({ a = "@function.outer", i = "@function.inner" }), -- function
-                    c = ai({ a = "@class.outer", i = "@class.inner" }),  -- class
+                    c = ai({ a = "@class.outer", i = "@class.inner" }), -- class
                     t = { "<([%p%w]-)%f[^<%w][^<>]->.-</%1>", "^<.->().*()</[^/]->$" }, -- tags
-                    d = { "%f[%d]%d+" },                                 -- digits
-                    e = {                                                -- Word with case
+                    d = { "%f[%d]%d+" }, -- digits
+                    e = { -- Word with case
                         {
                             "%u[%l%d]+%f[^%l%d]",
                             "%f[%S][%l%d]+%f[^%l%d]",
@@ -41,7 +45,7 @@ return {
                         },
                         "^().*()$",
                     },
-                    g = function()
+                    g = function() -- whole buffer
                         local from = { line = 1, col = 1 }
                         local to = {
                             line = vim.fn.line("$"),
@@ -49,52 +53,18 @@ return {
                         }
                         return { from = from, to = to }
                     end,
-                    u = fcall(),            -- u for "Usage"
+                    u = fcall(), -- u for "Usage"
                     U = fcall({ name_pattern = "[%w_]" }), -- without dot in function name
-                },
-                mappings = {
-                    goto_next_start = {
-                        ["]f"] = "@function.outer",
-                        ["]c"] = "@class.outer",
-                        ["]a"] = "@parameter.inner",
-                    },
-                    goto_next_end = { ["]F"] = "@function.outer", ["]C"] = "@class.outer", ["]A"] = "@parameter.inner" },
-                    goto_previous_start = {
-                        ["[f"] = "@function.outer",
-                        ["[c"] = "@class.outer",
-                        ["[a"] = "@parameter.inner",
-                    },
-                    goto_previous_end = {
-                        ["[F"] = "@function.outer",
-                        ["[C"] = "@class.outer",
-                        ["[A"] = "@parameter.inner",
-                    },
                 },
             }
         end,
     },
     {
-        "echasnovski/mini.pairs",
-        config = function()
-            require("mini.pairs").setup()
-        end,
+        "nvim-mini/mini.pairs",
+        opts = {},
     },
     {
-        "echasnovski/mini.indentscope",
-        config = function()
-            require("mini.indentscope").setup()
-        end,
-    },
-    {
-        "echasnovski/mini.comment",
-        config = function()
-            require("mini.comment").setup()
-        end,
-    },
-    {
-        "echasnovski/mini.icons",
-        config = function()
-            require("mini.icons").setup()
-        end,
+        "nvim-mini/mini.comment",
+        opts = {},
     },
 }
