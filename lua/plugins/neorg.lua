@@ -3,6 +3,7 @@ return {
     lazy = false,
     version = "*",
     config = function()
+        local machine = require("configs.machine")
         require("neorg").setup({
             load = {
                 ["core.defaults"] = {},
@@ -10,7 +11,7 @@ return {
                 ["core.dirman"] = {
                     config = {
                         workspaces = {
-                            notes = "~/notes",
+                            notes = machine.neorg_notes_dir,
                         },
                         default_workspace = "notes",
                     },

@@ -1,0 +1,5 @@
+# Machine-specific overrides (copy from lua/configs/local.lua.example)
+lua/configs/local.lua
+
+# OS files
+.DS_Store

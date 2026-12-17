@@ -1,0 +1,12 @@
+-- Copy this file to `lua/configs/local.lua` for machine-specific overrides.
+-- `lua/configs/local.lua` is gitignored and will not be committed.
+return {
+	-- Directory for Neorg's default notes workspace (default: "~/notes")
+	-- neorg_notes_dir = "~/notes",
+
+	-- Directory searched by <leader>fc and dashboard "dotfiles" (default: $XDG_CONFIG_HOME or ~/.config)
+	-- dotfiles_dir = vim.fn.expand("~/.config"),
+
+	-- Override VimTeX PDF viewer (default: "skim" on macOS, "zathura" on Linux)
+	-- vimtex_view_method = "skim",
+}

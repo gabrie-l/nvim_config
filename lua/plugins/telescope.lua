@@ -66,7 +66,7 @@ return {
 				{ noremap = true, silent = true, desc = "Telescope todo comments" }
 			)
 			local fc_opts = {
-				cwd = vim.env.XDG_CONFIG_HOME or vim.fn.expand("~/.config"),
+				cwd = require("configs.machine").dotfiles_dir,
 				results_title = "Config",
 			}
 			vim.keymap.set("n", "<leader>fc", function()

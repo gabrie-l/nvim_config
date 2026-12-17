@@ -3,7 +3,7 @@ return {
   event = 'VimEnter',
   config = function()
     local fc_opts = {
-        cwd = vim.env.XDG_CONFIG_HOME or vim.fn.expand("~/.config"),
+        cwd = require("configs.machine").dotfiles_dir,
         results_title = "Config",
     }
       require("dashboard").setup({
