@@ -43,7 +43,6 @@ return {
 					"lua",
 					"markdown",
 					"ninja",
-					"norg",
 					"plaintex",
 					"python",
 					"query",

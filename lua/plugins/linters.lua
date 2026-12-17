@@ -9,7 +9,6 @@ return {
 			yaml = { "yamllint" },
 			markdown = { "vale" },
 			text = { "vale" },
-			norg = { "vale" },
 			tex = { "vale" },
 		}
 	end,
